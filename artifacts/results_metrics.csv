@@ -1,0 +1,4 @@
+model,k,precision_at_k,recall_at_k,ndcg_at_k
+popularity,10,0.082,0.086,0.107
+itemknn,10,0.120,0.127,0.153
+mf_als,10,0.061,0.065,0.074

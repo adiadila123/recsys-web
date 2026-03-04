@@ -1,0 +1,13 @@
+Evidence Pack
+relative_path                                    size_kb  sha256
+----------------------------------------------------------------
+data/interactions.parquet                        MISSING  MISSING
+data/items.parquet                               MISSING  MISSING
+artifacts/mappings.json                          MISSING  MISSING
+artifacts/popularity_top_items.json              MISSING  MISSING
+artifacts/itemknn_neighbors.npy                  MISSING  MISSING
+artifacts/mf_user_factors.npy                    MISSING  MISSING
+artifacts/mf_item_factors.npy                    MISSING  MISSING
+artifacts/results_metrics.csv                    MISSING  MISSING
+artifacts/results_metrics.md                     MISSING  MISSING
+artifacts/*.png                                  MISSING  MISSING
