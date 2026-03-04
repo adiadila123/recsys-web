@@ -1,5 +1,5 @@
-import streamlit as st
+from streamlit_app import main
 
-st.set_page_config(page_title="recsys-web frontend")
-st.title("recsys-web frontend")
-st.write("Frontend placeholder is running.")
+
+if __name__ == "__main__":
+    main()

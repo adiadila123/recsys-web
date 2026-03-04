@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from html import escape
 from math import ceil
+import os
 from pathlib import Path
 from time import perf_counter
 import traceback
@@ -12,8 +13,26 @@ import pandas as pd
 import requests
 import streamlit as st
 
-API_URL = "http://127.0.0.1:8000/recommendations"
-HEALTH_URL = "http://127.0.0.1:8000/health"
+
+def get_api_base_url() -> str:
+    # Priority: Streamlit secrets -> environment variable -> local development default.
+    try:
+        secrets_url = st.secrets.get("API_BASE_URL")
+        if isinstance(secrets_url, str) and secrets_url.strip():
+            return secrets_url.strip().rstrip("/")
+    except Exception:  # noqa: BLE001
+        pass
+
+    env_url = os.getenv("API_BASE_URL")
+    if isinstance(env_url, str) and env_url.strip():
+        return env_url.strip().rstrip("/")
+
+    return "http://127.0.0.1:8000"
+
+
+API_BASE_URL = get_api_base_url()
+API_URL = f"{API_BASE_URL}/recommendations"
+HEALTH_URL = f"{API_BASE_URL}/health"
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MODELS = ["mf", "itemknn", "popularity"]
 
@@ -964,7 +983,7 @@ def main() -> None:
     with tab_diag:
         with st.container(border=True):
             st.subheader("API Status")
-            st.write(f"API base URL: `{API_URL}`")
+            st.write(f"API base URL: `{API_BASE_URL}`")
             effective_params = params if params else {}
             st.write("Effective request params used for last run:")
             st.json(effective_params)
